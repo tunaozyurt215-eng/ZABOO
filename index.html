@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uzun Çəkən Sözardı</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#07070f;font-family:"Lora",Georgia,serif}
+.layout{display:flex;height:100vh;width:100vw}
+.panel-text{width:42%;background:#07070f;display:flex;flex-direction:column;height:100vh;border-right:1px solid rgba(255,255,255,0.05)}
+.book-header{padding:20px 28px 16px;border-bottom:1px solid rgba(255,255,255,0.06)}
+.book-title{font-size:0.95rem;font-weight:700;color:#f0e8d8;letter-spacing:0.03em}
+.book-author{font-size:0.68rem;color:rgba(180,155,110,0.6);letter-spacing:0.14em;text-transform:uppercase;margin-top:3px}
+.text-scroll{flex:1;overflow-y:auto;padding:32px 28px 24px}
+.text-scroll::-webkit-scrollbar{width:3px}
+.text-scroll::-webkit-scrollbar-thumb{background:rgba(180,150,100,0.2);border-radius:2px}
+.chapter-label{font-size:0.65rem;letter-spacing:0.28em;text-transform:uppercase;color:rgba(180,150,100,0.6);margin-bottom:10px}
+.chapter-title{font-size:1.6rem;font-weight:700;color:#f5ede0;line-height:1.2;margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid rgba(180,150,100,0.15)}
+.epigraph{border-left:2px solid rgba(180,150,100,0.25);padding-left:14px;margin-bottom:18px}
+.epigraph p{font-style:italic;font-size:0.82rem;line-height:1.7;color:rgba(210,195,165,0.65)}
+.epigraph cite{display:block;margin-top:5px;font-size:0.68rem;color:rgba(180,150,100,0.55);letter-spacing:0.06em;font-style:normal}
+.prose{font-size:0.95rem;line-height:1.95;color:rgba(230,218,198,0.85);margin-top:24px}
+.prose p{margin-bottom:1.3em;text-align:justify;text-indent:1.6em}
+.prose p:first-child{text-indent:0}
+.text-footer{flex-shrink:0;padding:14px 28px;border-top:1px solid rgba(255,255,255,0.05);display:flex;justify-content:space-between;align-items:center}
+.nav-btn{background:0;border:1px solid rgba(255,255,255,0.08);color:rgba(200,180,140,0.65);padding:6px 16px;border-radius:2px;cursor:pointer;font-family:"Lora",serif;font-size:0.72rem;letter-spacing:0.05em;transition:all 0.2s}
+.nav-btn:hover{border-color:rgba(180,150,100,0.4);color:rgba(220,200,160,1)}
+.panel-scene{flex:1;position:relative;overflow:hidden}
+.bg-photo{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1557804506-669714d2e9d8?w=1200&q=80');background-size:cover;background-position:center;z-index:1}
+.panel-scene::before{content:"";position:absolute;left:0;top:0;bottom:0;width:80px;background:linear-gradient(to right,rgba(7,7,15,0.85),transparent);z-index:8;pointer-events:none}
+.scene-overlay{position:absolute;inset:0;background:rgba(2,3,8,0.18);z-index:2;pointer-events:none}
+.rain-layer{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.rain-layer span{position:absolute;top:-60px;width:1.5px;border-radius:1px;background:linear-gradient(to bottom,transparent 0%,rgba(180,210,240,0) 20%,rgba(180,210,240,0.55) 60%,rgba(220,235,255,0.7) 100%);animation:rainfall linear infinite}
+@keyframes rainfall{0%{transform:translateY(0) translateX(0) skewX(-8deg);opacity:0}5%{opacity:1}95%{opacity:1}100%{transform:translateY(115vh) translateX(-25px) skewX(-8deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="layout">
+<div class="panel-text">
+<div class="book-header">
+<div class="book-title">Uzun Çəkən Sözardı</div>
+<div class="book-author">Çingiz Abdullayev</div>
+</div>
+<div class="text-scroll">
+<div class="chapter-label">Birinci Fəsil</div>
+<div class="chapter-title">Dronqo</div>
+<div class="epigraph">
+<p>Biz – amansız taleyin hökmü altında olan zavallı oyuncaqlarıq...</p>
+<cite>— Əli Əfəndi</cite>
+</div>
+<div class="prose">
+<p>Ona elə gəlirdi ki, son illər Moskvada baş verən tufanlar adi hadisəyə çevrilməkdədir.</p>
+<p>O, kompüterin qarşısında oturub İnternetdə son xəbərləri izləyirdi.</p>
+</div>
+</div>
+<div class="text-footer">
+<button class="nav-btn">← Əvvəlki</button>
+<span>1 / 19 fəsil</span>
+<button class="nav-btn">Növbəti →</button>
+</div>
+</div>
+<div class="panel-scene">
+<div class="bg-photo"></div>
+<div class="scene-overlay"></div>
+<div class="rain-layer" id="rainLayer"></div>
+</div>
+</div>
+<script>
+const rain = document.getElementById('rainLayer');
+for(let i=0;i<140;i++){
+const d=document.createElement('span');
+const left=Math.random()*110-5;
+const height=Math.random()*90+55;
+const speed=Math.random()*0.55+0.35;
+const delay=Math.random()*5;
+const opacity=Math.random()*0.55+0.15;
+d.style.cssText=`left:${left}%;height:${height}px;animation-duration:${speed}s;animation-delay:-${delay}s;opacity:${opacity};`;
+rain.appendChild(d);
+}
+</script>
+</body>
+</html>
